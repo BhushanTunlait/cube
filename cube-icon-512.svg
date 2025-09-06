@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#3498db" rx="64" ry="64"/>
+  <g transform="translate(96, 96) scale(0.625)">
+    <!-- Cube outline -->
+    <path d="M20,20 L480,20 L480,480 L20,480 Z" fill="none" stroke="white" stroke-width="16"/>
+    
+    <!-- Cube grid lines -->
+    <line x1="20" y1="173.3" x2="480" y2="173.3" stroke="white" stroke-width="8"/>
+    <line x1="20" y1="326.6" x2="480" y2="326.6" stroke="white" stroke-width="8"/>
+    <line x1="173.3" y1="20" x2="173.3" y2="480" stroke="white" stroke-width="8"/>
+    <line x1="326.6" y1="20" x2="326.6" y2="480" stroke="white" stroke-width="8"/>
+    
+    <!-- Colored squares -->
+    <rect x="36.6" y="36.6" width="120" height="120" fill="white"/>
+    <rect x="190" y="36.6" width="120" height="120" fill="yellow"/>
+    <rect x="343.3" y="36.6" width="120" height="120" fill="red"/>
+    <rect x="36.6" y="190" width="120" height="120" fill="orange"/>
+    <rect x="190" y="190" width="120" height="120" fill="blue"/>
+    <rect x="343.3" y="190" width="120" height="120" fill="green"/>
+  </g>
+</svg>

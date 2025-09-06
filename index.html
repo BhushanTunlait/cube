@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubik's Cube Solver</title>
+    <meta name="description" content="A web application to solve Rubik's Cube puzzles">
+    <meta name="theme-color" content="#3498db">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="cube-icon-192.svg">
+    <link rel="apple-touch-icon" href="cube-icon-192.svg">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="theme-toggle-container">
+            <span class="theme-label">Theme</span>
+            <label class="theme-toggle" title="Toggle Dark/Light Mode (Alt+T)">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider">
+                    <span class="theme-icon light-icon">☀️</span>
+                    <span class="theme-icon dark-icon">🌙</span>
+                </span>
+            </label>
+        </div>
+        <h1>Rubik's Cube Solver</h1>
+        <div class="main-content">
+            <div class="input-section">
+                <h2>Input Your Cube</h2>
+                <p>Select a color and click on the cube faces to match your physical cube.</p>
+                
+                <div class="color-palette" role="toolbar" aria-label="Color selection">
+                    <div class="color-btn white" data-color="white" tabindex="0" role="button" aria-label="White color" aria-pressed="false"></div>
+                    <div class="color-btn yellow" data-color="yellow" tabindex="0" role="button" aria-label="Yellow color" aria-pressed="false"></div>
+                    <div class="color-btn red" data-color="red" tabindex="0" role="button" aria-label="Red color" aria-pressed="false"></div>
+                    <div class="color-btn orange" data-color="orange" tabindex="0" role="button" aria-label="Orange color" aria-pressed="false"></div>
+                    <div class="color-btn blue" data-color="blue" tabindex="0" role="button" aria-label="Blue color" aria-pressed="false"></div>
+                    <div class="color-btn green" data-color="green" tabindex="0" role="button" aria-label="Green color" aria-pressed="false"></div>
+                </div>
+                
+                <div class="cube-input">
+                    <div class="cube-net">
+                        <!-- Up face -->
+                        <div class="face-container">
+                            <div class="face" id="up">
+                                <div class="row">
+                                    <div class="cell" data-face="up" data-position="0"></div>
+                                    <div class="cell" data-face="up" data-position="1"></div>
+                                    <div class="cell" data-face="up" data-position="2"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="cell" data-face="up" data-position="3"></div>
+                                    <div class="cell" data-face="up" data-position="4"></div>
+                                    <div class="cell" data-face="up" data-position="5"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="cell" data-face="up" data-position="6"></div>
+                                    <div class="cell" data-face="up" data-position="7"></div>
+                                    <div class="cell" data-face="up" data-position="8"></div>
+                                </div>
+                            </div>
+                            <div class="face-label white-label">TOP (White)</div>
+                        </div>
+                        
+                        <!-- Left, Front, Right, Back faces in a row -->
+                        <div class="middle-row">
+                            <div class="face-container">
+                                <div class="face" id="left">
+                                    <div class="row">
+                                        <div class="cell" data-face="left" data-position="0"></div>
+                                        <div class="cell" data-face="left" data-position="1"></div>
+                                        <div class="cell" data-face="left" data-position="2"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="cell" data-face="left" data-position="3"></div>
+                                        <div class="cell" data-face="left" data-position="4"></div>
+                                        <div class="cell" data-face="left" data-position="5"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="cell" data-face="left" data-position="6"></div>
+                                        <div class="cell" data-face="left" data-position="7"></div>
+                                        <div class="cell" data-face="left" data-position="8"></div>
+                                    </div>
+                                </div>
+                                <div class="face-label orange-label">LEFT (Orange)</div>
+                            </div>
+                            
+                            <div class="face-container">
+                                <div class="face" id="front">
+                                    <div class="row">
+                                        <div class="cell" data-face="front" data-position="0"></div>
+                                        <div class="cell" data-face="front" data-position="1"></div>
+                                        <div class="cell" data-face="front" data-position="2"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="cell" data-face="front" data-position="3"></div>
+                                        <div class="cell" data-face="front" data-position="4"></div>
+                                        <div class="cell" data-face="front" data-position="5"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="cell" data-face="front" data-position="6"></div>
+                                        <div class="cell" data-face="front" data-position="7"></div>
+                                        <div class="cell" data-face="front" data-position="8"></div>
+                                    </div>
+                                </div>
+                                <div class="face-label red-label">FRONT (Red)</div>
+                            </div>
+                            
+                            <div class="face-container">
+                                <div class="face" id="right">
+                                    <div class="row">
+                                        <div class="cell" data-face="right" data-position="0"></div>
+                                        <div class="cell" data-face="right" data-position="1"></div>
+                                        <div class="cell" data-face="right" data-position="2"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="cell" data-face="right" data-position="3"></div>
+                                        <div class="cell" data-face="right" data-position="4"></div>
+                                        <div class="cell" data-face="right" data-position="5"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="cell" data-face="right" data-position="6"></div>
+                                        <div class="cell" data-face="right" data-position="7"></div>
+                                        <div class="cell" data-face="right" data-position="8"></div>
+                                    </div>
+                                </div>
+                                <div class="face-label blue-label">RIGHT (Blue)</div>
+                            </div>
+                            
+                            <div class="face-container">
+                                <div class="face" id="back">
+                                    <div class="row">
+                                        <div class="cell" data-face="back" data-position="0"></div>
+                                        <div class="cell" data-face="back" data-position="1"></div>
+                                        <div class="cell" data-face="back" data-position="2"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="cell" data-face="back" data-position="3"></div>
+                                        <div class="cell" data-face="back" data-position="4"></div>
+                                        <div class="cell" data-face="back" data-position="5"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="cell" data-face="back" data-position="6"></div>
+                                        <div class="cell" data-face="back" data-position="7"></div>
+                                        <div class="cell" data-face="back" data-position="8"></div>
+                                    </div>
+                                </div>
+                                <div class="face-label green-label">BACK (Green)</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Down face -->
+                        <div class="face-container">
+                            <div class="face" id="down">
+                                <div class="row">
+                                    <div class="cell" data-face="down" data-position="0"></div>
+                                    <div class="cell" data-face="down" data-position="1"></div>
+                                    <div class="cell" data-face="down" data-position="2"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="cell" data-face="down" data-position="3"></div>
+                                    <div class="cell" data-face="down" data-position="4"></div>
+                                    <div class="cell" data-face="down" data-position="5"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="cell" data-face="down" data-position="6"></div>
+                                    <div class="cell" data-face="down" data-position="7"></div>
+                                    <div class="cell" data-face="down" data-position="8"></div>
+                                </div>
+                            </div>
+                            <div class="face-label yellow-label">BOTTOM (Yellow)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="reset-btn">Reset</button>
+                    <div class="algorithm-selector">
+                        <label for="algorithm-select">Algorithm:</label>
+                        <select id="algorithm-select">
+                            <option value="basic">Basic Method</option>
+                            <option value="cfop">CFOP Method</option>
+                            <option value="beginner">Beginner's Method</option>
+                            <option value="fewest">Fewest Moves Method</option>
+                        </select>
+                    </div>
+                    <button id="solve-btn">Solve</button>
+                    <button id="camera-btn">Scan with Camera</button>
+                    <div class="save-load-controls">
+                        <button id="save-state-btn">Save State</button>
+                        <button id="load-state-btn">Load State</button>
+                    </div>
+                </div>
+                
+                <div class="timer-section">
+                    <div class="timer-display" id="timer-display">00:00.00</div>
+                    <div class="timer-controls">
+                        <button id="timer-start">Start Timer</button>
+                        <button id="timer-stop" disabled>Stop</button>
+                        <button id="timer-reset">Reset</button>
+                    </div>
+                    <div class="timer-history" id="timer-history">
+                        <h3>Solve History</h3>
+                        <div class="history-stats">
+                            <div class="stat-card">
+                                <div class="stat-label">Best Time</div>
+                                <div class="stat-value" id="best-time">--:--</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Average (5)</div>
+                                <div class="stat-value" id="avg-5">--:--</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Average (12)</div>
+                                <div class="stat-value" id="avg-12">--:--</div>
+                            </div>
+                        </div>
+                        <div class="history-list" id="history-list">
+                            <!-- Solve history will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="camera-container" class="camera-container" style="display: none;">
+                    <h3>Camera Scanner</h3>
+                    <div id="camera-view"></div>
+                    <div class="camera-controls">
+                        <button id="capture-btn">Capture Face</button>
+                        <button id="close-camera-btn">Close Camera</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="visualization-section">
+                <h2>3D Visualization</h2>
+                <div id="cube-3d"></div>
+            </div>
+        </div>
+        
+        <div class="solution-section" id="solution-section" style="display: none;">
+            <h2>Solution</h2>
+            <div class="solution-stats" id="solution-stats">
+                <div class="stat-card">
+                    <div class="stat-label">Total Moves</div>
+                    <div class="stat-value" id="total-moves">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Solution Time</div>
+                    <div class="stat-value" id="solution-time">0ms</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Algorithm</div>
+                    <div class="stat-value" id="algorithm-used">Basic</div>
+                </div>
+            </div>
+            <div class="solution-steps" id="solution-steps">
+                <!-- Solution steps will be inserted here -->
+            </div>
+            <div class="solution-controls">
+                <button id="prev-step">Previous</button>
+                <span id="step-counter">Step 0/0</span>
+                <button id="next-step">Next</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="cube.js"></script>
+    <script src="solver.js"></script>
+    <script src="visualization.js"></script>
+    <script src="camera.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Register service worker for offline support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registered with scope:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.error('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
